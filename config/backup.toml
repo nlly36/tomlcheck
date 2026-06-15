@@ -1,0 +1,13 @@
+[backup]
+source = "/var/lib/app/app.db"
+destination = "/srv/backups/app"
+retention_days = 14
+verify = true
+
+[backup.schedule]
+hour = 2
+minute = 30
+
+[notify]
+enabled = false
+channel = "ops-room"
