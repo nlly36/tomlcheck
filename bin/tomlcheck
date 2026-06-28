@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=../lib/tomlcheck.sh
+source "$script_dir/../lib/tomlcheck.sh"
+
+usage() {
+  cat <<'EOF'
+Usage: tomlcheck [-q] FILE...
+
+Validate TOML files and report duplicate keys.
+  -q, --quiet   suppress ok lines
+  -h, --help    show this help
+EOF
+}
+
+main() {
+  local quiet=0
+  local file
+  while (($#)); do
+    case $1 in
+      -q|--quiet) quiet=1; shift ;;
+      -h|--help) usage; return 0 ;;
+      --) shift; break ;;
+      -*) printf 'tomlcheck: unknown option: %s\n' "$1" >&2; return 2 ;;
+      *) break ;;
+    esac
+  done
+  if (($# == 0)); then
+    usage >&2
+    return 2
+  fi
+  local rc=0
+  for file in "$@"; do
+    if [[ ! -f $file ]]; then
+      printf 'tomlcheck: not a file: %s\n' "$file" >&2
+      rc=1
+      continue
+    fi
+    if tomlcheck_validate_file "$file"; then
+      if ((quiet == 0)); then
+        printf 'ok %s\n' "$file"
+      fi
+    else
+      rc=1
+    fi
+  done
+  return "$rc"
+}
+
+main "$@"
