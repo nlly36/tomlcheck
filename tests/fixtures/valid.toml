@@ -1,0 +1,12 @@
+title = "sqlite backup profile"
+enabled = true
+retention_days = 14
+paths = ["/var/lib/app/app.db", "/srv/backups"]
+
+[owner]
+name = "ops"
+contact = "ops-room"
+
+[owner.limits]
+max_size_gb = 4.5
+tags = ["daily", "local"]
