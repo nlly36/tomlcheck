@@ -18,6 +18,9 @@ blocks may reuse the same keys.
 - `[[table]]` keys are scoped to each array element
 - dotted keys are compared after normalising quoted and bare parts
 
+Quoted and bare key parts are treated as equivalent after normalisation, so
+`owner.name` and `owner."name"` collide in the same table.
+
 The first occurrence is stored and later duplicates are reported with the file
 and line number.
 
